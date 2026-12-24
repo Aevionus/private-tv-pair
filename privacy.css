@@ -1,0 +1,6 @@
+/* The privacy page: the pairing page's look, wider for reading. */
+main { max-width: 680px; }
+section { margin-bottom: 14px; }
+section p { margin: 0; }
+a { color: var(--accent); overflow-wrap: anywhere; }
+code { overflow-wrap: anywhere; }
