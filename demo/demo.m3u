@@ -1,0 +1,25 @@
+#EXTM3U url-tvg="https://aevionus.github.io/private-tv-pair/demo/guide.xml"
+#EXTINF:-1 tvg-id="caminandes.demo" tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/ch-caminandes.png" group-title="Demo channels",Caminandes Channel
+https://aevionus.github.io/private-tv-pair/demo/live/caminandes.m3u8
+#EXTINF:-1 tvg-id="bunny.demo" tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/ch-bunny.png" group-title="Demo channels",Big Buck Bunny TV
+https://aevionus.github.io/private-tv-pair/demo/live/bunny.m3u8
+#EXTINF:-1 tvg-id="sintel.demo" tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/ch-sintel.png" group-title="Demo channels",Sintel TV
+https://aevionus.github.io/private-tv-pair/demo/live/sintel-tv.m3u8
+#EXTINF:-1 tvg-id="mix.demo" tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/ch-mix.png" group-title="Demo channels",Open Film Mix
+https://aevionus.github.io/private-tv-pair/demo/live/mix.m3u8
+#EXTINF:-1 tvg-id="shorts.demo" tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/ch-shorts.png" group-title="Demo channels",Animated Shorts
+https://aevionus.github.io/private-tv-pair/demo/live/shorts.m3u8
+#EXTINF:596 tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/big-buck-bunny.jpg" group-title="Animated films",Big Buck Bunny (2008)
+https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4
+#EXTINF:888 tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/sintel.jpg" group-title="Animated films",Sintel (2010)
+https://archive.org/download/Sintel/sintel-2048-stereo.mp4
+#EXTINF:464 tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/spring.jpg" group-title="Animated films",Spring (2019)
+https://upload.wikimedia.org/wikipedia/commons/a/a5/Spring_-_Blender_Open_Movie.webm
+#EXTINF:654 tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/elephants-dream.jpg" group-title="Animated films",Elephants Dream (2006)
+https://archive.org/download/ElephantsDream/ed_hd.mp4
+#EXTINF:90 tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/caminandes.jpg" group-title="Animated series",Caminandes S01E01 Llama Drama
+https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4
+#EXTINF:146 tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/caminandes.jpg" group-title="Animated series",Caminandes S01E02 Gran Dillama
+https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4
+#EXTINF:150 tvg-logo="https://aevionus.github.io/private-tv-pair/demo/art/caminandes.jpg" group-title="Animated series",Caminandes S01E03 Llamigos
+https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4
