@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#0b1018">
 <title>Privacy and help · Private TV</title>
 <link rel="stylesheet" href="style.css">
@@ -12,9 +12,10 @@
 </head>
 <body>
 <main>
+<img src="private-tv.svg" alt="" width="68" height="68">
 <h1>Private TV privacy policy</h1>
-<p class="lead"><strong>In effect from:</strong> 23 December 2026<br><strong>Questions:</strong> <a href="mailto:aselights1@gmail.com">aselights1@gmail.com</a></p>
-<p class="lead">This covers Private TV on iPhone, iPad, Windows and Android TV. Private TV is a player. It has no channels, films or series of its own: you add a TV provider you already use. There are no ads and no tracking, and nothing about what you watch is sold or shared.</p>
+<p class="lead"><strong>In effect from:</strong> 24 December 2026<br><strong>Questions</strong> <a href="mailto:aselights1@gmail.com">aselights1@gmail.com</a></p>
+<p class="lead">This covers Private TV on iPhone, iPad, Windows and Android TV. Private TV is a player. You can add your own provider or playlist, or try the free sample films. There are no ads and no tracking, and we do not sell your viewing history.</p>
 <section>
 <h2>On your device</h2>
 <p>Your provider logins, favourites, places and settings are kept on your device. On iPhone and iPad they're encrypted. On Android TV, provider passwords are encrypted, but favourites, places and settings aren't. On Windows, provider logins are kept as plain text in the app's folder, so don't share that folder. Reports about problems stay on your device unless you choose to share them.</p>
@@ -22,15 +23,16 @@
 </section>
 <section>
 <h2>Your TV provider</h2>
-<p>The app connects straight to the provider you add, with the login you gave it. The provider can see what you open, as with any TV app. Pictures come from wherever your provider keeps them.</p>
+<p>The app connects straight to the provider you add, with the login you gave it. The provider can see what you open, as with any TV app. Pictures come from wherever your provider keeps them. If you use HTTP instead of HTTPS, people on the network may be able to see your login or viewing requests.</p>
+<p>On iPhone and iPad, playlist links are read from the address you enter and stay on that device. The optional free films come from the Internet Archive and Wikimedia Commons. These hosts receive your IP address and requests for media or artwork.</p>
 </section>
 <section>
 <h2>Account sync, if you turn it on</h2>
-<p>Your email address, your devices' names, and an encrypted copy of your profiles, provider logins, favourites, places and settings are kept on our sync service, so your other devices can have them. The key is kept in your account, so signing in is all it takes to get everything back. That also means whoever runs the service could technically open it.</p>
+<p>Your email address, your devices' names, and an encrypted copy of your profiles, provider logins, favourites, viewing progress, searches and settings are kept on our sync service, so your other devices can have them. We retain this information while your account is active. The key is kept in your account, so signing in is all it takes to get everything back. That also means whoever runs the service could technically open it.</p>
 </section>
 <section>
 <h2>Looking things up</h2>
-<p>With account sync on, titles are looked up on TMDB, and on SubDL when you search for subtitles. These lookups go through our sync service, without your name or email address. If you add your own TMDB key, those lookups go straight to TMDB. Posters come from TMDB directly, and trailers open from YouTube. The optional backup guide comes from epgshare01 or epg.pw. On Windows and Android TV, updates come from GitHub.</p>
+<p>With account sync on, titles are looked up on TMDB, and on SubDL when you search for subtitles. These lookups go through our sync service, without your name or email address. If you add your own TMDB key, those lookups go straight to TMDB. Posters come from TMDB directly, and editions with trailers open them on YouTube. In editions with Sports enabled, game schedules come from Highlightly through our sync service, which receives the day and selected leagues. Matching games to channels happens on the device. Editions with team badges fetch them directly from highlightly.net. The optional backup guide comes from epgshare01 or epg.pw. On Windows and Android TV, updates come from GitHub.</p>
 </section>
 <section>
 <h2>Playing on a TV</h2>
@@ -43,12 +45,13 @@
 <section>
 <h2>Deleting your data</h2>
 <p>In the app, open Account sync and choose Delete my account. On Windows it is under Advanced. This removes the account and everything kept in it straight away.</p>
-<p>On iPhone and iPad, removing the app removes what it kept there. On Android TV it does too, except recordings saved to a folder you chose, such as a USB drive. On Windows, deleting the app leaves its <code>Private-TV-data</code> folder and your recordings: delete those yourself if you don't want them.</p>
+<p>On iPhone and iPad, deleting the app removes its local files. Items stored in the system Keychain may persist. On Android TV it does too, except recordings saved to a folder you chose, such as a USB drive. On Windows, deleting the app leaves its <code>Private-TV-data</code> folder and your recordings: delete those yourself if you don't want them.</p>
 </section>
 <section id="help">
 <h2>Getting help</h2>
 <p>Write to <a href="mailto:aselights1@gmail.com">aselights1@gmail.com</a>. Say which device you use and what went wrong. Never send your password.</p>
 </section>
+<nav aria-label="More information"><a href="support.html">Support</a> &nbsp; · &nbsp; <a href="terms.html">Terms</a></nav>
 </main>
 </body>
 </html>
