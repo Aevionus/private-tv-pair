@@ -33,6 +33,8 @@ const PairPage = (() => {
     'wrong-tv': 'This link doesn\'t match the TV\'s request. Scan the code on the TV again.',
     session: 'Signed out. Sign in again.',
     google: 'Google sign-in didn\'t finish. Try again, or use your email and password.',
+    apple: 'Apple sign-in didn\'t finish. Try again, or use your email and password.',
+    'reset-email': 'The reset email couldn\'t be sent. Try again later, or contact support.',
     refused: 'The sync service refused that request.'
   };
   class PairError extends Error { constructor(code) { super(MESSAGES[code] || MESSAGES.refused); this.code = code; } }
@@ -102,12 +104,13 @@ const PairPage = (() => {
         if (code === 'user_already_exists' || code === 'email_exists') throw new PairError('email-taken');
         throw failed(r);
       },
-      // Forgot password: a 6-digit code by email, then a new password. Looks the same whether or not
+      // Forgot password: a code by email, then a new password. Looks the same whether or not
       // the email has an account. The answer to the code is a session, so the page carries on signed in.
       async requestReset(email) {
         const r = await call('POST', '/auth/v1/recover', { body: { email: String(email).trim() } });
         if (r.status === 429) throw new PairError('rate-limited');
         if (r.status >= 500) throw new PairError('unavailable');
+        if (r.status !== 200) throw new PairError('reset-email');
       },
       async confirmReset(email, code, password) {
         if (String(password).length < 8) throw new PairError('weak-password');
@@ -122,10 +125,11 @@ const PairPage = (() => {
       // verifier this tab keeps; Google sends the browser back to backTo with ?code=, and only that code
       // with the verifier makes a session, so the code alone, seen in the address bar, is no use.
       // An account with the same email is the same account (Supabase links verified emails).
-      async googleStart(backTo) {
+      // Sign in with Apple goes the same way, as 'apple'.
+      async googleStart(backTo, provider = 'google') {
         const verifier = b64(globalThis.crypto.getRandomValues(new Uint8Array(32)));
         const challenge = b64(await subtle.digest('SHA-256', utf8(verifier)));
-        const address = `${url}/auth/v1/authorize?provider=google&redirect_to=${encodeURIComponent(backTo)}&code_challenge=${challenge}&code_challenge_method=s256`;
+        const address = `${url}/auth/v1/authorize?provider=${provider === 'apple' ? 'apple' : 'google'}&redirect_to=${encodeURIComponent(backTo)}&code_challenge=${challenge}&code_challenge_method=s256`;
         return { address, verifier };
       },
       // Continue with Google on Google's own button (Google Identity Services), when the page has a
@@ -138,12 +142,13 @@ const PairPage = (() => {
         if (r.status === 429 || r.status >= 500) throw failed(r);
         throw new PairError('google');
       },
-      async googleFinish(code, verifier) {
-        if (!code || !verifier) throw new PairError('google');
+      async googleFinish(code, verifier, provider = 'google') {
+        const kind = provider === 'apple' ? 'apple' : 'google';
+        if (!code || !verifier) throw new PairError(kind);
         const r = await call('POST', '/auth/v1/token?grant_type=pkce', { body: { auth_code: String(code), code_verifier: String(verifier) } });
         if (r.status === 200 && r.json?.access_token) return { token: r.json.access_token, accountId: r.json.user?.id };
         if (r.status === 429 || r.status >= 500) throw failed(r);
-        throw new PairError('google');
+        throw new PairError(kind);
       },
       // The account's key row (the sync key, kept in the account), or null before sync is turned on.
       async keyRow(s) {
@@ -298,7 +303,7 @@ if (typeof document !== 'undefined') {
         resetEmail = $('resetEmail').value.trim();
         await api.requestReset(resetEmail);
         $('resetCodeRows').hidden = false; $('resetCode').focus();
-        say('If that email has an account, a 6-digit code is on its way.', false);
+        say('If that email has an account, a code is on its way.', false);
         busy(button, false, 'Change password');
         return;
       }
@@ -369,18 +374,22 @@ if (typeof document !== 'undefined') {
     finally { busy(button, false, 'Approve this TV'); }
   });
   // Continue with Google: off to Google and back to this page, which carries on from there.
-  async function google(button) {
-    busy(button, true, 'Opening Google…'); say('');
+  async function google(button, provider = 'google') {
+    const name = provider === 'apple' ? 'Apple' : 'Google';
+    busy(button, true, `Opening ${name}…`); say('');
     try {
-      const { address, verifier } = await api.googleStart(location.origin + location.pathname);
+      const { address, verifier } = await api.googleStart(location.origin + location.pathname, provider);
+      sessionStorage.setItem('pkceWith', provider);
       sessionStorage.setItem('pkce', verifier);
       const typed = $('tvCode').value.replace(/\D/g, '');
       if (typed) sessionStorage.setItem('tvCode', typed);
       else sessionStorage.removeItem('tvCode');
       location.assign(address);
-    } catch (error) { busy(button, false, 'Continue with Google'); say(error instanceof PairPage.PairError ? error.message : 'This browser can\'t keep the sign-in for this page. Use your email and password.'); }
+    } catch (error) { busy(button, false, `Continue with ${name}`); say(error instanceof PairPage.PairError ? error.message : 'This browser can\'t keep the sign-in for this page. Use your email and password.'); }
   }
   for (const id of ['googleGo', 'googleSignup']) $(id).addEventListener('click', event => google(event.currentTarget));
+  // Shown only once Apple's sign-in is set up on the sync service (electron/edition.json).
+  if (meta('apple-sign-in') === 'on') for (const id of ['appleGo', 'appleSignup']) { $(id).hidden = false; $(id).addEventListener('click', event => google(event.currentTarget, 'apple')); }
 
   // With a Google client ID, Google's own button replaces the one above: it signs in here, in a
   // Google window, and names this page rather than the sync service. If Google's script doesn't load,
@@ -431,11 +440,11 @@ if (typeof document !== 'undefined') {
     document.head.append(script);
   }
   if (fromGoogle) (async () => {
-    const verifier = take('pkce'), typed = take('tvCode');
+    const verifier = take('pkce'), typed = take('tvCode'), provider = take('pkceWith') === 'apple' ? 'apple' : 'google';
     if (typed) $('tvCode').value = typed;
-    if (callbackError || !verifier) { say(new PairPage.PairError('google').message); return; }
-    say('Signing in with Google…', false);
-    try { session = await api.googleFinish(back.get('code'), verifier); await afterSignIn(); }
+    if (callbackError || !verifier) { say(new PairPage.PairError(provider).message); return; }
+    say(`Signing in with ${provider === 'apple' ? 'Apple' : 'Google'}…`, false);
+    try { session = await api.googleFinish(back.get('code'), verifier, provider); await afterSignIn(); }
     catch (error) { show('signin'); say(problem(error)); }
   })();
 
